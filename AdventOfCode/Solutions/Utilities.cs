@@ -592,6 +592,15 @@ namespace AdventOfCode.Solutions
                 throw new ArgumentException("Number of selected elements can't be less than 1");
 
             T[] result = new T[m];
+            if (m == 1)
+            {
+                foreach(T a in array)
+                {
+                    result[0] = a;
+                    yield return (IEnumerable<T>)result.Clone();
+                }
+                yield break;
+            }
             if (m == 2) //Short Circuit to much faster method
             {
                 foreach (var p in array.Pairs())
