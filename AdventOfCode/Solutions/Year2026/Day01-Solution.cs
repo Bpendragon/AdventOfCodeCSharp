@@ -1,39 +1,33 @@
-using System;
-using System.Text;
 using System.Collections.Generic;
-using AdventOfCode.UserClasses;
-using System.Linq;
 using System.Data;
-using System.Threading;
-using System.Security;
-using static AdventOfCode.Solutions.Utilities;
-using System.Runtime.CompilerServices;
+using System.Linq;
 
 namespace AdventOfCode.Solutions.Year2026
 {
-    [DayInfo(01, 2026, "")]
+    [DayInfo(01, 2026, "Dusty Shed")]
     class Day01 : ASolution
     {
-        DefaultDictionary<int, int> IDs = new();
 
+        IEnumerable<KeyValuePair<int, int>> sorted;
         public Day01() : base()
         {
-            foreach(var n in Input.SplitByNewline())
+            DefaultDictionary<int, int> IDs = new();
+
+            foreach (var n in Input.SplitByNewline())
             {
                 IDs[int.Parse(n)]++;
             }
+            sorted = IDs.ToArray().OrderBy(b => b.Value);
         }
 
         protected override object SolvePartOne()
         {
-            var k = IDs.ToArray().OrderByDescending(b => b.Value).Take(3);
-            return k.Aggregate(1, (a,b) => a * b.Key);
+            return sorted.TakeLast(3).Aggregate(1, (a,b) => a * b.Key);
         }
 
         protected override object SolvePartTwo()
         {
-            var k = IDs.ToArray().OrderBy(b => b.Value).Take(3);
-            return k.Aggregate(1, (a, b) => a * b.Key);
+            return sorted.Take(3).Aggregate(1, (a, b) => a * b.Key);
         }
     }
 }
