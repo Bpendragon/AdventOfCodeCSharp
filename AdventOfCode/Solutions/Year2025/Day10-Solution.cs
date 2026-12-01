@@ -67,7 +67,7 @@ namespace AdventOfCode.Solutions.Year2025
 
         protected override object SolvePartTwo()
         {
-            var vals = from m in machines.AsParallel().WithDegreeOfParallelism(System.Environment.ProcessorCount)
+            var vals = from m in machines.AsParallel()
                        select reduceAndSub(m.buttonsLists, m.joltage);
 
             return vals.Sum();
