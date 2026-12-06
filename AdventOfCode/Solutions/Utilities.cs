@@ -1018,6 +1018,16 @@ namespace AdventOfCode.Solutions
             }
         }
 
+        public static IEnumerable<Coordinate2D> ManDistSquareEdge(this Coordinate2D val, int dist)
+        {
+            for (int y = -dist; y <= dist; y++)
+            {
+                int x = Math.Abs(y) - dist;
+                yield return val + (x, y);
+                if(x != 0) yield return val + (-x, y);
+            }
+        }
+
         public static IEnumerable<Coordinate3D> GetImmediateNeighbors(this Coordinate3D self)
         {
             yield return (self.x + 1, self.y, self.z);
@@ -1892,4 +1902,21 @@ namespace AdventOfCode.Solutions
         }
     }
 
+    public class MaxDictionary<TKey> : Dictionary<TKey, int>
+    {
+        public new int this[TKey key]
+        {
+            get
+            {
+                int val;
+                if (!TryGetValue(key, out val))
+                {
+                    val = int.MaxValue;
+                    Add(key, val);
+                }
+                return val;
+            }
+            set { base[key] = value; }
+        }
+    }
 }
