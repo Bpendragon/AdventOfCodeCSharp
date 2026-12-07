@@ -1919,4 +1919,22 @@ namespace AdventOfCode.Solutions
             set { base[key] = value; }
         }
     }
+
+    public class MinDictionary<TKey> : Dictionary<TKey, int>
+    {
+        public new int this[TKey key]
+        {
+            get
+            {
+                int val;
+                if (!TryGetValue(key, out val))
+                {
+                    val = int.MinValue;
+                    Add(key, val);
+                }
+                return val;
+            }
+            set { base[key] = value; }
+        }
+    }
 }

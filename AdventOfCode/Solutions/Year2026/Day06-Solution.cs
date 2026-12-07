@@ -56,7 +56,6 @@ namespace AdventOfCode.Solutions.Year2026
             var n1 = dists[1][2026];
             var n2 = dists[2][2026];
             var n3 = dists[3][2026];
-            dists[2026] = GetDists(2026);
 
             Coordinate2D p1 = (47, 30);
             Coordinate2D p2 = (29, 59);
