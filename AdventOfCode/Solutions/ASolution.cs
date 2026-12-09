@@ -191,9 +191,13 @@ namespace AdventOfCode.Solutions
             catch (Exception ex)
             {
                 Trace.TraceError($"Caught Exception:\r\n{ex}");
+                throw ex;
             }
-            clock.Stop();
-            timeTaken = clock.ElapsedTicks;
+            finally
+            {
+                clock.Stop();
+                timeTaken = clock.ElapsedTicks;
+            }
             return solution;
         }
     }

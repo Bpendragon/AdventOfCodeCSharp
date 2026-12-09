@@ -1196,6 +1196,20 @@ namespace AdventOfCode.Solutions
             return sb.ToString();
         }
 
+        public static string StringFromMatrix<T>(T[][] A)
+        {
+            StringBuilder sb = new();
+            for(int i = 0; i < A.Length; i++)
+            {
+                for(int j = 0; j < A[i].Length; j++)
+                {
+                    sb.Append($"{A[i][j].ToString()}, ");
+                }
+                sb.Append("\n");
+            }
+            return sb.ToString();
+        }
+
         public static bool BoundsCheck(this Coordinate2D self, int maxX, int maxY, int minX = 0, int minY = 0)
         {
             return self.x >= minX
@@ -1204,6 +1218,26 @@ namespace AdventOfCode.Solutions
                 && self.y <= maxY;
         }
 
+
+        public static Coordinate2D MidPoint(this Coordinate2D self, Coordinate2D other)
+        {
+            var dx = (self.x + other.x)/2;
+            var dy = (self.y + other.y)/2;
+            return (dx, dy);
+        }
+
+        public static Coordinate2DL MidPoint(this Coordinate2DL self, Coordinate2DL other)
+        {
+            var dx = (self.x + other.x) / 2;
+            var dy = (self.y + other.y) / 2;
+            return (dx, dy);
+        }
+
+        public static Coordinate2D stepThrough(Coordinate2D start, Coordinate2D midPoint)
+        {
+            var d = start.Delta(midPoint);
+            return midPoint + d;
+        }
     }
 
 
@@ -1239,6 +1273,12 @@ namespace AdventOfCode.Solutions
             var t = StringPair.Split(',');
             x = int.Parse(t[0]);
             y = int.Parse(t[1]);
+        }
+
+        public Coordinate2D(Complex complex)
+        {
+            x = (int)complex.Real;
+            y = (int)complex.Imaginary;
         }
 
         public Coordinate2D RotateCW(int degrees, Coordinate2D center)
