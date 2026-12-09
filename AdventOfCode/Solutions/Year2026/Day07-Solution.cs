@@ -21,85 +21,22 @@ namespace AdventOfCode.Solutions.Year2026
         List<string> instructions = new();
         Dictionary<string, Coordinate2D> map = new();
         HashSet<string> toComplete = new();
+        Dictionary<string, int> points = new(); //value is the index.
+
+        Matrix<Complex> result;
+
         public Day07() : base()
         {
             instructions = Input.SplitByNewline();
             toComplete = instructions.ToHashSet<string>();
 
-
-        }
-
-        protected override object SolvePartOne()
-        {
-            int stepsRemoved;
-            do
-            {
-                stepsRemoved = 0;
-                foreach (var i in toComplete.ToList())
-                {
-                    var parts = i.Split();
-
-                    string p1 = parts[0];
-                    if (parts[2] == "at")
-                    {
-                        var loc = new Coordinate2D(parts[^1]);
-                        map[p1] = loc;
-                        toComplete.Remove(i);
-                        stepsRemoved++;
-                    }
-                    else if (parts[2] == "between")
-                    {
-                        var p2 = parts[3];
-                        var p3 = parts[5];
-
-                        if (map.ContainsKey(p2) && map.ContainsKey(p3))
-                        {
-                            map[p1] = map[p2].MidPoint(map[p3]);
-                            toComplete.Remove(i);
-                            stepsRemoved++;
-                        }
-                    }
-                    else
-                    {
-                        var p2 = parts[^1];
-                        if (map.ContainsKey(p2))
-                        {
-                            map[p1] = map[p2] + new Coordinate2D(parts[2]);
-                            toComplete.Remove(i);
-                            stepsRemoved++;
-                        }
-                    }
-                }
-            } while (stepsRemoved > 0);
-
-            return map["SHOVEL"];
-        }
-
-        protected override object SolvePartTwo()
-        {
-            //Build System of Linear Equations, we can use the bit from part 1 as easy wins which may help speed up part 2
-            //First collect all points, start with the known ones. 
-            Dictionary<string, int> points = new(); //value is the index.
+            
             List<LinEquation> equations = new();
-            var keys = map.KeyList();
             int index = 2;
             points["SHOVEL"] = 0;
             points["X"] = 1;
-            foreach (var p in keys)
-            {
-                LinEquation ln = new();
-                if (!points.ContainsKey(p))
-                {
-                    points[p] = index;
-                    index++;
-                }
-                ln.coef[p] = 1.0;
-                ln.result = new(map[p].x, map[p].y);
-                equations.Add(ln);
 
-            }
-
-            foreach (var i in toComplete.ToList())
+            foreach (var i in instructions)
             {
                 var parts = i.Split();
 
@@ -108,7 +45,21 @@ namespace AdventOfCode.Solutions.Year2026
                 string p3;
                 Complex n;
 
-                if (parts[2] == "between")
+                if (parts[2] == "at")
+                {
+                    if (!points.ContainsKey(p1))
+                    {
+                        points[p1] = index;
+                        index++;
+                    }
+                    var loc = new Coordinate2D(parts[^1]);
+                    n = new(loc.x, loc.y);
+                    LinEquation ln = new();
+                    ln.coef[p1] = 1;
+                    ln.result = n;
+                    equations.Add(ln);
+                }
+                else if (parts[2] == "between")
                 {
                     p2 = parts[3];
                     p3 = parts[5];
@@ -173,7 +124,7 @@ namespace AdventOfCode.Solutions.Year2026
 
                 foreach (var c in ln.coef)
                 {
-                    A[i,points[c.Key]] = c.Value;
+                    A[i, points[c.Key]] = c.Value;
                 }
             }
 
@@ -185,10 +136,18 @@ namespace AdventOfCode.Solutions.Year2026
 
             for (int i = 0; i < b.Length; i++) bV[i, 0] = b[i];
 
-            var x = AI * bV;
+            result = AI * bV;
+        }
 
-            var res = new Coordinate2D(x[1, 0]);
+        protected override object SolvePartOne()
+        {
+            Coordinate2D res = new(result[points["SHOVEL"], 0]);
+            return $"{res.x},{res.y}";
+        }
 
+        protected override object SolvePartTwo()
+        {
+            Coordinate2D res = new(result[points["X"], 0]);
             return $"{res.x},{res.y}";
         }
 
@@ -197,54 +156,5 @@ namespace AdventOfCode.Solutions.Year2026
             public Dictionary<string, double> coef { get; set; } = new();
             public Complex result { get; set; }
         }
-
-        private void rref(Complex[][] A, int rows, int columns, double epsilon = 1e-9)
-        {
-            int lead = 0;
-            for(int r = 0; r < rows; r++)
-            {
-                if (lead >= columns) break;
-                int i = r;
-                while (A[i][lead].Real == 0)
-                {
-                    i++;
-                    if(i == rows)
-                    {
-                        i = r;
-                        lead++;
-                        if(lead == columns)
-                        {
-                            lead--;
-                            break;
-                        }
-                    }
-                }
-
-                var tmp = A[r];
-                A[i] = A[r];
-                A[r] = tmp;
-
-                var div = A[r][lead].Real;
-                if(div != 0)
-                {
-                    for(int j = 0; j < columns; j++)
-                    {
-                        A[r][j] /= div;
-                        if (A[r][j].Real < epsilon) A[r][j] = new(0, A[r][j].Imaginary);
-                        if (A[r][j].Imaginary < epsilon) A[r][j] = new(A[r][j].Real, 0);
-                    }
-                }
-                for(int j = 0; j < rows; j++)
-                {
-                    if(j != r)
-                    {
-                        var sub = A[j][lead];
-                        for (int k = 0; k < columns; k++) A[j][k] -= (sub * A[r][k]);
-                    }
-                }
-                lead++;
-            }
-        }
-
     }
 }
