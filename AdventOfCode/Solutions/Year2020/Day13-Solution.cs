@@ -62,40 +62,40 @@ namespace AdventOfCode.Solutions.Year2020
 
             return CRT;
 
-            long curTime = 0;
-            long curDelta = busses[0].busID;
-            long totalPeriod = busses.Aggregate((a, b) => (a.busID * b.busID, 1)).busID;
+            //long curTime = 0;
+            //long curDelta = busses[0].busID;
+            //long totalPeriod = busses.Aggregate((a, b) => (a.busID * b.busID, 1)).busID;
 
 
-            foreach (var (busID, offSet) in busses.Skip(1).SkipLast(1))
-            {
-                long firstHit = 0;
-                long secondHit = 0;
+            //foreach (var (busID, offSet) in busses.Skip(1).SkipLast(1))
+            //{
+            //    long firstHit = 0;
+            //    long secondHit = 0;
 
-                while ((curTime + offSet) % busID != 0)
-                {
-                    curTime += curDelta;
-                }
+            //    while ((curTime + offSet) % busID != 0)
+            //    {
+            //        curTime += curDelta;
+            //    }
 
-                firstHit = curTime;
-                curTime += curDelta;
+            //    firstHit = curTime;
+            //    curTime += curDelta;
 
-                while ((curTime + offSet) % busID != 0)
-                {
-                    curTime += curDelta;
-                }
-                secondHit = curTime;
+            //    while ((curTime + offSet) % busID != 0)
+            //    {
+            //        curTime += curDelta;
+            //    }
+            //    secondHit = curTime;
 
-                curDelta = secondHit - firstHit;
-            }
+            //    curDelta = secondHit - firstHit;
+            //}
 
-            var lastBus = busses.Last();
-            while ((curTime + lastBus.offSet) % lastBus.busID != 0)
-            {
-                curTime += curDelta;
-            }
+            //var lastBus = busses.Last();
+            //while ((curTime + lastBus.offSet) % lastBus.busID != 0)
+            //{
+            //    curTime += curDelta;
+            //}
 
-            return curTime;
+            //return curTime;
 
 
 

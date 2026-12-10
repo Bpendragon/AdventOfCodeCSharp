@@ -432,7 +432,7 @@ namespace AdventOfCode.Solutions
             {
                 combinedRemainder = Mod((remainderA - (s * pdQ * periodA)), combinedPeriod);
             }
-            catch (OverflowException e)
+            catch (OverflowException)
             {
                 BigInteger bi = s;
                 bi = bi * pdQ;

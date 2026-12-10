@@ -1,13 +1,4 @@
-﻿using MathNet.Numerics;
-
-using Newtonsoft.Json.Converters;
-
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Http.Headers;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 
 namespace AdventOfCode.UserClasses.DataStructures
 {
@@ -17,8 +8,6 @@ namespace AdventOfCode.UserClasses.DataStructures
     /// <typeparam name="T">The Type of the data being stored</typeparam>
     public class DisjointSet<T>
     {
-        
-
         private Dictionary<T, DisjointSetNode<T>> items = new();
 
         public bool MakeSet(T item)

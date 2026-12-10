@@ -10,7 +10,7 @@ namespace AdventOfCode.Solutions.Year2026
         Dictionary<Coordinate2D, char> trees = new();
         int maxX;
         int maxY;
-        List<Coordinate2D> ordered;
+
         int p1;
         int p2;
         public Day03() : base()
