@@ -47,6 +47,8 @@ namespace AdventOfCode.Solutions
             };
         }
 
+        public static readonly List<CompassDirection> Cardinals = new() { N, E, S, W };
+
         /// <summary>
         /// Turns a string into a list of int. 
         /// </summary>
@@ -908,7 +910,6 @@ namespace AdventOfCode.Solutions
                 _ => throw new ArgumentException("Value must be L, R, CCW, or CW", nameof(turnDir)),
             };
         }
-
 
         public static T GetDirection<T>(this Dictionary<(int, int), T> values, (int, int) location, CompassDirection Direction, T defaultVal = default(T), int distance = 1, bool flipY = false)
         {
