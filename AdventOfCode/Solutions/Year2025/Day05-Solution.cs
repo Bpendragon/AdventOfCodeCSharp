@@ -50,7 +50,7 @@ namespace AdventOfCode.Solutions.Year2025
 
         protected override object SolvePartTwo()
         {
-            return combinedRanges.Sum(r => r.Len);
+            return combinedRanges.Sum(r => r.Len + 1);
         }
     }
 }

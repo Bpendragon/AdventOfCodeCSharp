@@ -36,7 +36,7 @@ namespace AdventOfCode.Solutions.Year2025
                 {
                     StringBuilder bb = new("");
 
-                    foreach (int i in new MyRange(0, targetString.Length, false))
+                    foreach (int i in new MyRange(0, targetString.Length))
                     {
                         bb.Append(b.Contains(i) ? "1" : "0");
                     }

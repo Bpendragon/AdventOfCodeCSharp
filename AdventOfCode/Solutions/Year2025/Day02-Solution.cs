@@ -20,15 +20,15 @@ namespace AdventOfCode.Solutions.Year2025
             invalidIDsByLength[1] = new();
             invalidIDsByLength[2] = repeatDigit(2);
             invalidIDsByLength[3] = repeatDigit(3);
-            invalidIDsByLength[4] = new(new MyRange(10, 100, false).Select(r => (r * 100) + r));
+            invalidIDsByLength[4] = new(new MyRange(10, 100).Select(r => (r * 100) + r));
             invalidIDsByLength[5] = repeatDigit(5);
-            invalidIDsByLength[6] = new((new MyRange(10, 100, false).Select(r => ((r * 10_000) + (r * 100) + r)))
-                                            .Union(new MyRange(100, 1000, false).Select(r => (r * 1000) + r)));
+            invalidIDsByLength[6] = new((new MyRange(10, 100).Select(r => ((r * 10_000) + (r * 100) + r)))
+                                            .Union(new MyRange(100, 1000).Select(r => (r * 1000) + r)));
             invalidIDsByLength[7] = repeatDigit(7);
-            invalidIDsByLength[8] = new(new MyRange(1000, 10_000, false).Select(r => (r * 10_000) + r));
-            invalidIDsByLength[9] = new(new MyRange(100, 1000, false).Select(r => ((long)((r * Math.Pow(10, 6)) + (r * Math.Pow(10, 3)) + r))));
-            invalidIDsByLength[10] = new((new MyRange(10, 100, false).Select(r => ((long)((r * Math.Pow(10, 8)) + (r * Math.Pow(10, 6)) + (r * Math.Pow(10, 4)) + (r * Math.Pow(10, 2)) + r))))
-                                            .Union(new MyRange(10_000, 100_000, false).Select(r => (long)((r * Math.Pow(10, 5)) + r))));
+            invalidIDsByLength[8] = new(new MyRange(1000, 10_000).Select(r => (r * 10_000) + r));
+            invalidIDsByLength[9] = new(new MyRange(100, 1000).Select(r => ((long)((r * Math.Pow(10, 6)) + (r * Math.Pow(10, 3)) + r))));
+            invalidIDsByLength[10] = new((new MyRange(10, 100).Select(r => ((long)((r * Math.Pow(10, 8)) + (r * Math.Pow(10, 6)) + (r * Math.Pow(10, 4)) + (r * Math.Pow(10, 2)) + r))))
+                                            .Union(new MyRange(10_000, 100_000).Select(r => (long)((r * Math.Pow(10, 5)) + r))));
 
 
             var groups = Input.ExtractPosLongs();
@@ -70,7 +70,7 @@ namespace AdventOfCode.Solutions.Year2025
             foreach(long i in new MyRange(1,9))
             {
                 long sum = 0;
-                foreach(long j in new MyRange(0, n, false))
+                foreach(long j in new MyRange(0, n))
                 {
                     sum += (long)(i * Math.Pow(10, j));
                 }

@@ -20,9 +20,9 @@ namespace AdventOfCode.Solutions.Year2015
                 if (s[0] == "toggle") instructions.Add(("toggle", new(s[1]), new(s[^1])));
                 else instructions.Add((s[1], new(s[2]), new(s[^1])));
             }
-            foreach(int i in new MyRange(0, 1000, false))
+            foreach(int i in new MyRange(0, 1000))
             {
-                foreach (int j in new MyRange(0, 1000, false))
+                foreach (int j in new MyRange(0, 1000))
                 {
                     p1Lights[(i, j)] = false;
                     p2Lights[(i, j)] = 0;

@@ -39,9 +39,9 @@ namespace AdventOfCode.Solutions.Year2025
                 int limit = 0;
                 Dictionary<(Coordinate3D, Coordinate3D), double> firstFew = new();
 
-                foreach(int i in new MyRange(0,50, false))
+                foreach(int i in new MyRange(0,50))
                 {
-                    foreach(int j in new MyRange(i + 1, boxes.Count, false))
+                    foreach(int j in new MyRange(i + 1, boxes.Count))
                     {
                         pQueue.Add(((boxes[i], boxes[j]), boxes[i].EuclidDistance(boxes[j])));
                     }
@@ -51,9 +51,9 @@ namespace AdventOfCode.Solutions.Year2025
 
 
 
-                foreach (int i in new MyRange(51, boxes.Count, false))
+                foreach (int i in new MyRange(51, boxes.Count))
                 {
-                    foreach (int j in new MyRange(i + 1, boxes.Count, false))
+                    foreach (int j in new MyRange(i + 1, boxes.Count))
                     {
                         var p1 = boxes[i];
                         var p2 = boxes[j];

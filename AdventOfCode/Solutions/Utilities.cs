@@ -629,9 +629,9 @@ namespace AdventOfCode.Solutions
             var t = array.ToList();
             if (array.Count() < 2)
                 throw new ArgumentException("Array length can't be less than number of selected elements");
-            foreach(int i in new MyRange(0, t.Count, false))
+            foreach(int i in new MyRange(0, t.Count))
             {
-                foreach(int j in new MyRange(i+ 1, t.Count, false))
+                foreach(int j in new MyRange(i+ 1, t.Count))
                 {
                     yield return (t[i], t[j]);
                 }
@@ -1807,20 +1807,18 @@ namespace AdventOfCode.Solutions
 
 
     /// <summary>
-    /// A somewhat usable range class with comparison (on start element), equality (starts and ends both match), and enumeration (obeys it's own upperInclusive setting)
+    /// A somewhat usable range class with comparison (on start element), equality (starts and ends both match), overlap/join, and enumeration
     /// </summary>
     public class MyRange : IComparable<MyRange>, IEquatable<MyRange>, IEnumerable<long>
     {
         public long Start;
         public long End;
-        public long Len => End - Start + 1;
-        public bool UpperInclusive { get; }
+        public long Len => End - Start;
 
-        public MyRange(long Start, long End, bool UpperInclusive = true)
+        public MyRange(long Start, long End)
         {
             this.Start = Start;
             this.End = End;
-            this.UpperInclusive = UpperInclusive;
         }
 
         //Forced Deep Copy
@@ -1828,7 +1826,21 @@ namespace AdventOfCode.Solutions
         {
             this.Start = other.Start;
             this.End = other.End;
-            this.UpperInclusive = other.UpperInclusive;
+        }
+
+        public bool Overlap(MyRange other, out MyRange joined)
+        {
+            if(this.Start > other.End || other.Start > this.End)
+            {
+                joined = default;
+                return false;
+            }
+
+            long newStart = Math.Min(this.Start, other.Start);
+            long newEnd = Math.Max(this.End, other.End);
+
+            joined = new(newStart, newEnd);
+            return true;
         }
 
         public override string ToString()
@@ -1843,7 +1855,7 @@ namespace AdventOfCode.Solutions
 
         public bool Equals(MyRange other)
         {
-            return Start == other.Start && End == other.End && this.UpperInclusive == other.UpperInclusive;
+            return Start == other.Start && End == other.End;
         }
 
         public IEnumerator<long> GetEnumerator() => new RangeEnum(this);
@@ -1874,7 +1886,7 @@ namespace AdventOfCode.Solutions
             {
                 if (_range.Start > _range.End) return false;
                 _pos++;
-                return  _range.UpperInclusive ? _range.Start + _pos <= _range.End : _range.Start + _pos < _range.End;
+                return  _range.Start + _pos < _range.End;
             }
 
             public void Reset()
@@ -1884,7 +1896,7 @@ namespace AdventOfCode.Solutions
         }
     }
 
-    public class MultiRange
+    public class MultiRange : IEnumerable<MyRange>
     {
         public List<MyRange> Ranges = new();
 
@@ -1904,7 +1916,52 @@ namespace AdventOfCode.Solutions
             }
         }
 
-        public long len => Ranges.Aggregate(1L, (a, b) => a *= b.Len);
+        public void Merge()
+        {
+            var merged = new MultiRange();
+
+            this.Ranges.Sort();
+
+            merged.Add(this.Ranges[0]);
+
+            foreach(var cur in this.Ranges.Skip(1))
+            {
+                var last = merged.Ranges[^1];
+                if(cur.Overlap(last, out var newRange))
+                {
+                    merged.Ranges[^1] = newRange;
+                }
+                else
+                {
+                    merged.Add(cur);
+                }
+            }
+
+            this.Ranges = merged.Ranges;
+        }
+
+
+        public void Merge(MultiRange other)
+        {
+            this.AddAll(other);
+            this.Merge();
+        }
+
+        public void AddAll(MultiRange other) => this.Ranges.AddRange(other.Ranges);
+
+        public void Add(MyRange newRange) => Ranges.Add(newRange);
+
+        public IEnumerator<MyRange> GetEnumerator()
+        {
+            return this.Ranges.GetEnumerator();
+        }
+
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
+
+        public long len => Ranges.Sum(a => a.Len);
     }
 
     public class DictMultiRange<T>
