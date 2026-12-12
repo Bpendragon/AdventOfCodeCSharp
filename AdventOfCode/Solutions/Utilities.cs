@@ -866,6 +866,18 @@ namespace AdventOfCode.Solutions
             }
         }
 
+        public static IEnumerable<(CompassDirection dir, Coordinate2DL loc)> GetNeighborCoordsWithDirection(this Coordinate2DL start, bool flipY = false, bool includeDiagonals = false)
+        {
+            yield return (N, start + (0, flipY ? 1 : -1));
+            if (includeDiagonals) yield return (NE, start + (1, flipY ? 1 : -1));
+            yield return (E, start + (1, 0));
+            if (includeDiagonals) yield return (SE, start + (1, flipY ? -1 : 1));
+            yield return (S, start + (0, flipY ? -1 : 1));
+            if (includeDiagonals) yield return (SW, start + (-1, flipY ? -1 : 1));
+            yield return (W, start + (-1, 0));
+            if (includeDiagonals) yield return (NW, start + (-1, flipY ? 1 : -1));
+        }
+
         public static Coordinate2DL Move(this Coordinate2DL start, CompassDirection Direction, bool flipY = false, long distance = 1)
         {
             if (flipY)
@@ -1045,6 +1057,33 @@ namespace AdventOfCode.Solutions
             int maxX = 0;
             int maxY = lines.Count - 1;
             Dictionary<Coordinate2D, char> res = new();
+
+            for (int i = 0; i < lines.Count; i++)
+            {
+                maxX = Math.Max(maxX, lines[i].Length - 1);
+                for (int j = 0; j < lines[i].Length; j++)
+                {
+                    if (!discardDot || lines[i][j] != '.')
+                    {
+                        if (startAt1) res[(j + 1, i + 1)] = lines[i][j];
+                        else res[(j, i)] = lines[i][j];
+                    }
+                }
+            }
+            if (startAt1)
+            {
+                maxX++;
+                maxY++;
+            }
+            return (res, maxX, maxY);
+        }
+
+        public static (Dictionary<Coordinate2DL, char> map, long maxX, long maxY) GenerateLongMap(this string self, bool discardDot = true, bool startAt1 = false)
+        {
+            var lines = self.SplitByNewline();
+            int maxX = 0;
+            int maxY = lines.Count - 1;
+            Dictionary<Coordinate2DL, char> res = new();
 
             for (int i = 0; i < lines.Count; i++)
             {
@@ -2028,6 +2067,42 @@ namespace AdventOfCode.Solutions
                 if (!TryGetValue(key, out val))
                 {
                     val = int.MinValue;
+                    Add(key, val);
+                }
+                return val;
+            }
+            set { base[key] = value; }
+        }
+    }
+
+    public class MaxDictionaryL<TKey> : Dictionary<TKey, long>
+    {
+        public new long this[TKey key]
+        {
+            get
+            {
+                long val;
+                if (!TryGetValue(key, out val))
+                {
+                    val = long.MaxValue;
+                    Add(key, val);
+                }
+                return val;
+            }
+            set { base[key] = value; }
+        }
+    }
+
+    public class MinDictionaryL<TKey> : Dictionary<TKey, long>
+    {
+        public new long this[TKey key]
+        {
+            get
+            {
+                long val;
+                if (!TryGetValue(key, out val))
+                {
+                    val = long.MinValue;
                     Add(key, val);
                 }
                 return val;
